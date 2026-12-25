@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Viral Terbaru</title>
+<style>
+  body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .player{position:relative}
+  video{width:100%;border-radius:10px;background:#111;display:block}
+  #playBtn{position:absolute;inset:0;display:flex;align-items:center;
+           justify-content:center;background:rgba(0,0,0,.25);
+           border:none;cursor:pointer;border-radius:10px}
+  #playBtn span{width:72px;height:72px;border-radius:50%;
+                background:rgba(230,33,23,.95);color:#fff;
+                font-size:30px;display:flex;align-items:center;
+                justify-content:center;padding-left:5px}
+  .btn{display:block;text-align:center;background:#e62117;color:#fff;
+       padding:14px;margin:14px 0;border-radius:8px;
+       text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h3 style="text-align:center">Video Viral Terbaru</h3>
+
+  <div class="player">
+    <video id="video" controls playsinline preload="metadata"></video>
+    <button id="playBtn"><span>▶</span></button>
+  </div>
+
+  <a class="btn link-iklan" href="#" target="_blank" rel="noopener">
+    ▶ LANJUT NONTON
+  </a>
+</div>
+
+<script>
+  // ===== ISI 2 LINK INI AJA KAK =====
+  const LINK_VIDEO = "https://cdn2.slicedrive.com/XRuYGJ1a1.mp4";
+  const LINK_IKLAN = "https://omg10.com/4/10821121";
+  // ===== DI BAWAH INI GAK USAH DIUBAH =====
+
+  const video = document.getElementById('video');
+  const playBtn = document.getElementById('playBtn');
+
+  video.src = LINK_VIDEO;
+  document.querySelectorAll('.link-iklan').forEach(function (a) {
+    a.href = LINK_IKLAN;
+  });
+
+  const dariTukarTab = new URLSearchParams(location.search).has('play');
+
+  if (dariTukarTab) {
+    playBtn.style.display = 'none';
+    video.play().catch(function () {
+      playBtn.style.display = 'flex';
+    });
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (dariTukarTab) {
+      video.play();
+      playBtn.style.display = 'none';
+      return;
+    }
+    window.open(location.pathname + '?play=1', '_blank');
+    setTimeout(function () {
+      location.href = LINK_IKLAN;
+    }, 150);
+  });
+</script>
+</body>
+</html>
